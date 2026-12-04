@@ -26,15 +26,15 @@ export default function PublicNavbar() {
   const isBrowseActive = location.pathname === '/';
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-[#090d18]/95 backdrop-blur-md">
       <div className="h-16 max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-4">
         <div className="flex items-center gap-8">
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm group-hover:shadow-md transition-shadow">
+            <div className="w-9 h-9 rounded-xl bg-lime-300 flex items-center justify-center text-slate-950 shadow-[0_0_24px_rgba(163,230,53,0.2)] group-hover:shadow-md transition-shadow">
               <Briefcase className="w-4 h-4" />
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="font-display text-xl font-bold tracking-tight text-slate-900">
+              <span className="font-display text-xl font-bold tracking-tight text-white">
                 HireSphere
               </span>
             </div>
@@ -45,8 +45,8 @@ export default function PublicNavbar() {
               to="/"
               className={`px-3.5 py-2 rounded-lg font-medium transition-colors ${
                 isBrowseActive
-                  ? 'bg-indigo-50 text-indigo-700 font-semibold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
+                  ? 'bg-lime-300/10 text-lime-300 font-semibold'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
               }`}
             >
               Browse Jobs
@@ -54,7 +54,7 @@ export default function PublicNavbar() {
             {isAuthenticated && (
               <Link
                 to={dashboardPath}
-                className="px-3.5 py-2 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 transition-colors"
+                className="px-3.5 py-2 rounded-lg font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
               >
                 Dashboard
               </Link>
@@ -63,8 +63,8 @@ export default function PublicNavbar() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <div className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-medium">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-lime-300/10 border border-lime-300/20 text-lime-200 text-xs font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-lime-300 animate-pulse" />
             ATS Network Active
           </div>
 
@@ -73,7 +73,7 @@ export default function PublicNavbar() {
               <NotificationBell />
               <Link
                 to={dashboardPath}
-                className="hs-btn-primary h-9 px-3.5 text-xs"
+                className="hs-btn-primary h-9 px-3.5 bg-lime-300 text-xs text-slate-950 hover:bg-lime-200"
               >
                 <LayoutDashboard className="w-3.5 h-3.5" />
                 <span>{user?.name?.split(' ')[0] || 'Workspace'}</span>
@@ -91,13 +91,13 @@ export default function PublicNavbar() {
             <>
               <Link
                 to="/login"
-                className="h-9 px-3.5 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 inline-flex items-center justify-center transition-colors"
+                className="h-9 px-3.5 rounded-xl text-sm font-medium text-slate-300 hover:text-lime-300 hover:bg-white/5 inline-flex items-center justify-center transition-colors"
               >
                 Sign in
               </Link>
               <Link
                 to="/register"
-                className="hs-btn-primary h-9 px-4 text-sm"
+                className="hs-btn-primary h-9 px-4 bg-lime-300 text-sm text-slate-950 shadow-[0_8px_24px_-10px_rgba(163,230,53,0.8)] hover:bg-lime-200"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Get Started</span>
